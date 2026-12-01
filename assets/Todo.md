@@ -1,67 +1,182 @@
 # Todo — Application mobile de gestion de tâches de projet
 
-## Objectif
+**But final : un APK installé sur un téléphone, qui crée des projets, y rattache des tâches et affiche leur avancement automatiquement.**
 
-Créer une application mobile qui permet de créer des projets, d’y rattacher des tâches et de suivre automatiquement l’avancement de chaque projet.
+**Stack** : API Node sans dépendance (`api/`) · Ionic + Vue + TypeScript + Vite (`app/`) · Capacitor pour l’APK Android.
 
-## 1. Cadrer le fonctionnement
+**Comment suivre ce Todo** : faire les étapes dans l’ordre. Ne passer à l’étape suivante que lorsque la ligne **✅ Terminé quand** est vraie.
 
-- [ ] Définir les informations d’un projet : nom, description, dates (facultatives) et statut.
-- [ ] Définir les informations d’une tâche : titre, description, échéance (facultative), priorité et statut.
-- [ ] Définir les statuts d’une tâche : **À faire**, **En cours**, **Terminée**.
-- [ ] Définir les statuts d’un projet calculés à partir de ses tâches :
-  - [ ] **À planifier** si le projet ne contient aucune tâche.
-  - [ ] **À faire** si des tâches existent, mais qu’aucune n’a commencé.
-  - [ ] **En cours** dès qu’au moins une tâche est marquée « En cours ».
-  - [ ] **Terminé** lorsque toutes les tâches sont terminées.
-- [ ] Décider si une tâche en retard doit être signalée sans changer automatiquement son statut.
+```
+Étape 0  Préparer l’environnement
+Étape 1  Fixer les règles
+Étape 2  API (api/)
+Étape 3  Base de l’application (app/)
+Étape 4  Données et logique de l’application
+Étape 5  Écrans et composants
+Étape 6  Connecter l’application à l’API
+Étape 7  Générer l’APK
+Étape 8  Vérifications et livraison
+```
 
-## 2. Concevoir les écrans
+---
 
-- [ ] Créer un écran d’accueil avec la liste des projets et leur statut.
-- [ ] Ajouter un formulaire pour créer et modifier un projet.
-- [ ] Créer une page de détail du projet affichant ses tâches et sa progression.
-- [ ] Ajouter un formulaire pour créer et modifier une tâche dans un projet.
-- [ ] Permettre de changer rapidement le statut d’une tâche.
-- [ ] Ajouter des filtres utiles : projets en cours, projets terminés et tâches par statut.
-- [ ] Prévoir des états vides (aucun projet, aucune tâche) et des messages d’erreur compréhensibles.
-- [ ] Vérifier que les écrans restent lisibles sur différentes tailles de téléphone.
+## Étape 0 — Préparer l’environnement
 
-## 3. Développer les fonctionnalités principales
+- [ ] Installer Node.js ≥ 22.12 (`node -v`).
+- [ ] Installer Android Studio (SDK Android et émulateur) et un JDK.
+- [ ] Activer le débogage USB sur le téléphone (ou créer un émulateur).
+- [ ] Noter l’IP locale du PC sur le Wi-Fi (`ip a`), par exemple `192.168.x.x`.
+- [ ] Initialiser Git et ignorer `node_modules/`, `dist/`, `android/`, `.env`, `api/data.json`.
 
-- [ ] Créer, consulter, modifier et supprimer un projet.
-- [ ] Créer, consulter, modifier et supprimer les tâches d’un projet.
-- [ ] Empêcher qu’une tâche soit créée sans projet associé.
-- [ ] Mettre à jour automatiquement le statut et le pourcentage d’avancement du projet après chaque changement de tâche.
-- [ ] Demander une confirmation avant les suppressions importantes.
-- [ ] Gérer le chargement, l’absence de réseau et les erreurs de l’API.
+✅ **Terminé quand** : `node -v` affiche 22.12 ou plus et Android Studio s’ouvre.
 
-## 4. Préparer et connecter l’API
+---
 
-- [ ] Définir les données échangées entre l’application et l’API (projets, tâches et statuts).
-- [ ] Implémenter ou vérifier les routes nécessaires pour gérer les projets et leurs tâches.
-- [ ] Configurer l’adresse de l’API pour le développement local.
-- [ ] Pour tester sur un téléphone, remplacer `localhost` par l’adresse IP locale du PC sur le même réseau Wi-Fi (par exemple `http://192.168.x.x:PORT`).
-- [ ] Vérifier que le téléphone et le PC peuvent communiquer sur le réseau local et que le pare-feu autorise le port de l’API.
-- [ ] Vérifier les réponses de l’API et les erreurs de connexion depuis l’application.
+## Étape 1 — Fixer les règles (cadrage)
 
-## 5. Générer l’application Android avec Capacitor
+- **Projet** : nom, description, dates (facultatives), statut calculé.
+- **Tâche** : titre, description, échéance (facultative), priorité (basse, moyenne, haute), statut.
+- **Statuts d’une tâche** : À faire, En cours, Terminée.
+- **Statuts d’un projet (calculés, jamais saisis)** :
+  - **À planifier** : aucune tâche.
+  - **À faire** : des tâches existent, aucune n’a commencé.
+  - **En cours** : au moins une tâche « En cours ».
+  - **Terminé** : toutes les tâches sont terminées.
+- **Avancement** : pourcentage de tâches terminées.
+- **Tâche en retard** : signalée seulement, son statut ne change pas.
+- **Une tâche appartient toujours à un projet.**
 
-- [ ] Vérifier que Capacitor est installé et configuré dans le projet web.
-- [ ] Générer le projet Android une seule fois : `npx cap add android`.
-- [ ] Après chaque build de l’application web, synchroniser les fichiers natifs : `npx cap sync`.
-- [ ] Ouvrir le projet Android dans Android Studio : `npx cap open android`.
-- [ ] Configurer l’adresse IP du PC pour les essais sur téléphone (ne pas utiliser `localhost` sur le téléphone).
-- [ ] Lancer l’application depuis Android Studio sur un émulateur ou un téléphone connecté.
-- [ ] Vérifier les permissions et les paramètres réseau nécessaires à l’accès à l’API.
-- [ ] Produire un APK de test et vérifier l’installation sur un téléphone.
+- [ ] Relire ces règles et confirmer qu’elles ne changent plus.
 
-## 6. Vérifications avant livraison
+✅ **Terminé quand** : les règles ci-dessus sont validées.
 
-- [ ] Vérifier le parcours complet : créer un projet, ajouter des tâches, faire avancer leurs statuts et terminer le projet.
-- [ ] Vérifier les règles de statut avec un projet sans tâche, avec des tâches à faire, en cours et toutes terminées.
-- [ ] Vérifier les modifications et suppressions de projets et de tâches.
-- [ ] Tester avec l’API indisponible puis rétablie.
-- [ ] Vérifier le fonctionnement sur un émulateur Android et un téléphone réel.
+---
+
+## Étape 2 — API (`api/`)
+
+**Routes à obtenir** :
+
+| Méthode | Route | Rôle |
+|---|---|---|
+| GET, POST | `/api/projets` | lister (avec statut et avancement) / créer |
+| GET, PUT, DELETE | `/api/projets/:id` | détail / modifier / supprimer avec ses tâches |
+| GET, POST | `/api/projets/:id/taches` | lister (filtre par statut) / créer |
+| PUT, PATCH, DELETE | `/api/taches/:id` | modifier / changer le statut / supprimer |
+
+**À faire, dans cet ordre** :
+
+- [ ] `package.json` : script `start` → `node server.js`.
+- [ ] `http.js` : envoi JSON, lecture du corps (taille limitée), CORS, réponses d’erreur.
+- [ ] `store.js` : lire et écrire `data.json`, supprimer un projet avec ses tâches.
+- [ ] `rules.js` : `calculerStatutProjet()` et `calculerAvancement()`.
+- [ ] `validation.js` : `validerProjet()` et `validerTache()` (erreur 422 `{ message, erreurs }`).
+- [ ] `handlers.js` : une fonction par route, refuser une tâche sans projet existant.
+- [ ] `router.js` : associer méthode et chemin à chaque fonction, 404 sinon.
+- [ ] `server.js` : lancer le serveur sur `0.0.0.0`, port configurable (3000 par défaut).
+
+**Tests de l’API** (avec `curl` ou un client HTTP) :
+
+- [ ] Créer, lire, modifier, supprimer un projet.
+- [ ] Créer, lire, modifier, supprimer une tâche.
+- [ ] Créer une tâche sans projet → erreur 422.
+- [ ] Projet sans tâche → « À planifier », avancement 0 %.
+- [ ] Tâches à faire → « À faire ». Une tâche en cours → « En cours ».
+- [ ] Toutes les tâches terminées → « Terminé », 100 %.
+- [ ] Supprimer un projet supprime ses tâches.
+- [ ] Redémarrer l’API : les données sont toujours là.
+
+✅ **Terminé quand** : toutes les routes répondent correctement et les statuts sont justes.
+
+---
+
+## Étape 3 — Base de l’application (`app/`)
+
+- [ ] `package.json` : dépendances Ionic, Vue, Vue Router, Capacitor ; scripts `dev` et `build`.
+- [ ] `tsconfig.json`, `vite.config.js`, `index.html`.
+- [ ] `.env` : `VITE_API_URL=http://<IP du PC>:3000/api`.
+- [ ] `capacitor.config.json` : `appId`, `appName`, `webDir: "dist"`.
+- [ ] `src/env.d.ts` : type de `VITE_API_URL`.
+- [ ] `src/theme/variables.css` : couleurs de l’application.
+- [ ] `src/main.ts` : activer Ionic et le routeur, importer les CSS Ionic et le thème.
+- [ ] `src/App.vue` : `<ion-app>` et `<ion-router-outlet>`.
+- [ ] `npm install`, puis `npm run dev`.
+
+✅ **Terminé quand** : l’application s’ouvre dans le navigateur sans erreur (page vide acceptée).
+
+---
+
+## Étape 4 — Données et logique de l’application
+
+- [ ] `src/types/index.ts` : `Projet`, `Tache`, `StatutTache`, `StatutProjet`, `Priorite`.
+- [ ] `src/services/api.ts` : appels à l’API, chargement, absence de réseau, erreurs lisibles.
+- [ ] `src/utils/date.ts` : `estEnRetard()` et formatage des dates.
+- [ ] `src/composables/useProjets.ts` : lister, créer, modifier, supprimer un projet.
+- [ ] `src/composables/useTaches.ts` : lister, créer, modifier, supprimer une tâche, changer son statut.
+- [ ] `src/router/index.ts` : `/projets`, `/projets/:id`, formulaires projet et tâche.
+
+✅ **Terminé quand** : les composables récupèrent les projets de l’API et les affichent dans la console du navigateur.
+
+---
+
+## Étape 5 — Écrans et composants
+
+**Composants (d’abord)** :
+
+- [ ] `StatutBadge.vue` : statut d’une tâche ou d’un projet.
+- [ ] `BarreProgression.vue` : pourcentage d’avancement.
+- [ ] `EtatVide.vue` : aucun projet, aucune tâche, message d’erreur compréhensible.
+- [ ] `ProjetCard.vue` : nom, statut, avancement.
+- [ ] `TacheItem.vue` : priorité, signal de retard, changement rapide de statut.
+
+**Écrans (ensuite)** :
+
+- [ ] `ProjetsView.vue` : accueil, liste des projets, filtres (en cours, terminés).
+- [ ] `ProjetDetailView.vue` : tâches du projet, filtre par statut, progression.
+- [ ] `ProjetFormView.vue` : créer et modifier un projet.
+- [ ] `TacheFormView.vue` : créer et modifier une tâche dans un projet.
+- [ ] Alerte de confirmation avant chaque suppression importante.
+- [ ] Indicateur de chargement et message d’erreur quand l’API est injoignable.
+
+✅ **Terminé quand** : dans le navigateur, on peut faire tout le parcours (créer un projet, ajouter des tâches, changer leurs statuts, voir l’avancement évoluer, supprimer).
+
+---
+
+## Étape 6 — Connecter l’application à l’API (sur le réseau local)
+
+- [ ] Lancer l’API (`npm start` dans `api/`).
+- [ ] Mettre l’IP du PC dans `app/.env` (jamais `localhost` pour le téléphone).
+- [ ] Ouvrir le port de l’API dans le pare-feu du PC.
+- [ ] Vérifier depuis le navigateur du téléphone : `http://<IP du PC>:3000/api/projets` renvoie du JSON.
+- [ ] Vérifier les réponses et les erreurs de connexion depuis l’application.
+
+✅ **Terminé quand** : le téléphone, sur le même Wi-Fi, reçoit la liste des projets de l’API.
+
+---
+
+## Étape 7 — Générer l’APK avec Capacitor
+
+- [ ] `npm run build` dans `app/` (crée `dist/`).
+- [ ] `npx cap add android` (une seule fois).
+- [ ] `npx cap sync` (à refaire après chaque build).
+- [ ] Autoriser le trafic HTTP non sécurisé vers l’API (config Capacitor et Android) et vérifier la permission Internet.
+- [ ] `npx cap open android` pour ouvrir Android Studio.
+- [ ] Lancer l’application sur l’émulateur ou le téléphone branché.
+- [ ] *Build → Build APK(s)* pour produire l’APK de test.
+- [ ] Installer l’APK sur un téléphone.
+
+✅ **Terminé quand** : l’APK s’installe, s’ouvre et affiche les projets venant de l’API.
+
+---
+
+## Étape 8 — Vérifications et livraison
+
+- [ ] Parcours complet : créer un projet, ajouter des tâches, les faire avancer, terminer le projet.
+- [ ] Règles de statut : projet sans tâche, avec tâches à faire, en cours, toutes terminées.
+- [ ] Modifier et supprimer projets et tâches ; la suppression d’un projet supprime ses tâches.
+- [ ] Tâche en retard signalée sans changement de statut.
+- [ ] Tester avec l’API arrêtée, puis relancée.
+- [ ] Vérifier sur un émulateur Android et sur un téléphone réel, et sur plusieurs tailles d’écran.
 - [ ] Corriger les problèmes d’affichage et les erreurs rencontrées.
-- [ ] Documenter l’installation, le lancement et la configuration de l’adresse de l’API.
+- [ ] `README.md` : installation, lancement de l’API, configuration de l’adresse de l’API, génération de l’APK.
+
+✅ **Terminé quand** : un autre téléphone peut installer l’APK et suivre le `README.md` sans aide.
