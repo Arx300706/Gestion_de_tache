@@ -1,0 +1,8 @@
+node_modules/
+dist/
+android/
+.env
+api/data.json
+api/serviceAccountKey.json
+app/android/
+app/google-services.json

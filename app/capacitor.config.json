@@ -1,0 +1,6 @@
+{
+  "appId": "mg.itu.animaux",
+  "appName": "Adopte Animaux",
+  "webDir": "dist",
+  "server": { "androidScheme": "http", "cleartext": true }
+}

@@ -1,0 +1,29 @@
+:root {
+  --ion-color-primary: #0f6e66;
+  --ion-color-primary-rgb: 15, 110, 102;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #0d615a;
+  --ion-color-primary-tint: #277d75;
+  --ion-color-secondary: #e8603c;
+  --ion-color-secondary-rgb: 232, 96, 60;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #cc5435;
+  --ion-color-secondary-tint: #ea7050;
+  --ion-background-color: #faf7f2;
+  --ion-background-color-rgb: 250, 247, 242;
+}
+
+ion-card { border-radius: 18px; background: #fff; box-shadow: 0 6px 20px rgba(30, 40, 38, 0.09); }
+ion-item { --background: #fff; }
+ion-button { --border-radius: 999px; min-height: 44px; font-weight: 700; }
+.photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.photo-vide { display: flex; align-items: center; justify-content: center; font-size: 64px; background: rgba(var(--ion-color-primary-rgb), 0.12); }
+.badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.page { max-width: 720px; margin: 0 auto; }
+.page-large { max-width: 1120px; margin: 0 auto; padding-bottom: 96px; }
+.grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; padding: 14px; }
+.grille ion-card { margin: 0; }
+.erreur-champ { color: var(--ion-color-danger); font-size: 13px; margin: 4px 16px; }
+.texte { white-space: pre-line; line-height: 1.6; }
